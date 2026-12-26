@@ -1,18 +1,18 @@
 # Qwen3-ASR（文字起こし）→ Qwen3-8B（要約）パイプライン ― 試験用の使い捨て環境（CPU 実行）
 #
-# ■ 実行（このフォルダで）
-#   1) data/ に sample.wav を置く
+# ■ 実行（~/Qwen3-VLでも、このフォルダでも、同じコマンドで動く）
+#   1) qwen3-asr-pipeline/data/ に sample.wav を置く
 #   2) docker compose build            # 初回のみ：素の Python 3.12 にライブラリを入れる
 #   3) docker compose run --rm app     # 実行（終わるとコンテナは自動で消える）
 #      別の音声: docker compose run --rm app python app/pipeline.py data/other.wav
-#   ※ 初回実行時にモデル（ASR 4.7GB + Qwen3-8B 16.4GB）を hf-cache ボリュームへ保存し、2回目以降は再利用。
+#   4) 文字起こし済みのテキスト（data/sample.txt）をQwen3-VLで処理する場合
+#      docker compose run --rm app python app/qwen3vl_text.py
+#   ※ 初回実行時にモデル（ASR 4.7GB + Qwen3-8B 16.4GB、4)はQwen3-VL-8B 17.5GB）を hf-cache ボリュームへ保存し、2回目以降は再利用。
 #   ※ GPU は使わない。Qwen3-8B（bf16、約 16GB）をメモリに読み込むので、空き RAM 17GB 程度が目安。
 #
 # ■ 削除（このプロジェクトのものだけ消える。他のコンテナ・イメージには影響しない）
 #   docker compose down --rmi local --volumes   # コンテナ・ネットワーク・ビルドしたイメージ・モデルキャッシュ
-#   cd .. && rm -rf qwen3-asr-pipeline          # フォルダごと削除（ホストの Python には何も入れていない）
-#
-# ※ このフォルダは Qwen3-VL リポジトリの Git 管理外。リポジトリを clone し直すと消えるので注意。
+#   cd /home/tetsuya/Qwen3-VL && rm -rf qwen3-asr-pipeline docker-compose.yml   # ファイルをすべて削除（ホストの Python には何も入れていない）
 
 name: qwen3-asr-pipeline
 

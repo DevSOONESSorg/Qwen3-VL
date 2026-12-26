@@ -1,0 +1,5 @@
+# ~/Qwen3-VLからそのままdocker composeを実行するための入口。設定の本体はqwen3-asr-pipeline/docker-compose.yml
+name: qwen3-asr-pipeline
+
+include:
+  - qwen3-asr-pipeline/docker-compose.yml
